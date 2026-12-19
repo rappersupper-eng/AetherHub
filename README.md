@@ -1,4 +1,4 @@
-# AetherHub 1.3.0
+# AetherHub 1.4.0
 
 ![AetherHub](icon.png)
 
@@ -11,7 +11,43 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 
    `https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/repo.json`
 
-3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.3.0.
+3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.4.0.
+
+## Neu in 1.4.0
+
+### Neue Oberfläche
+
+- Start, Plugins und Aktionen sind über die obere Leiste erreichbar. Das Zahnrad öffnet die Einstellungen.
+- Kacheln zeigen den Ladestatus. Der Stern markiert Favoriten.
+- Die Direktsteuerung gruppiert die verfügbaren Funktionen. Bei Auto FATE Grind stehen Start, Pause und Stopp oben. Für eine begrenzte Runde trägst du die gewünschte Anzahl ein und klickst auf „Mit Limit starten“.
+- Die Button-Reihen passen sich der Fensterbreite an. Prüfe im Spiel auch deine UI-Skalierung und die Bestätigungsdialoge.
+
+### Enthaltene Optimierungen aus der Testfassung 1.3.1
+
+- Die Startseite verwendet die letzte Ansicht und die Reihenfolge erneut. Suche, Sprachwechsel, gespeicherte Änderungen und die Aktualisierung der Plugin-Liste lösen bei Bedarf einen Neuaufbau aus.
+- Die Steuerungsseite sortiert nur passende Befehle. Bei unveränderter Befehlshilfe und Verfügbarkeit bleiben die erzeugten Buttons erhalten. Statuswerte werden weiter aktualisiert.
+- Zugeordnete Aktionen und Gruppen zeigen fehlende Plugins früher an. Unmittelbar vor Ausführung wird die aktuelle Liste erneut geprüft.
+- Der Import erkennt doppelte Gruppenschritte, ungültige Profile und Selbstaufrufe. Die Befehlserkennung behandelt gemischte Alternativen vorsichtiger.
+
+### Messung zur Version 1.3.1
+
+.NET 10 Release, DOTNET_TieredCompilation=0. Je drei getrennte Durchläufe pro Version, Median aus je sieben Messreihen nach Aufwärmen. Zeiten je vollständigem Durchlauf der jeweiligen Aufgabe. Die Werte hängen vom Rechner ab. Kein FPS- oder Ingame-Test.
+
+| Aufgabe | 1.3.0 | 1.3.1 | Allokation vorher / nachher |
+|---|---:|---:|---:|
+| 512 Aktionen sortieren, Index neu aufgebaut | 564,59 µs | 89,88 µs | 12.688 / 27.432 B |
+| 512 Aktionen sortieren, Index wiederverwendet | 564,59 µs | 57,94 µs | 12.688 / 12.688 B |
+| Suche in 63 Plugins und 512 Aktionen | 99,73 µs | 20,46 µs | 149.888 / 0 B |
+| 512 Befehle gegen eine simulierte Registrierung prüfen | 105,27 µs | 24,66 µs | 77.744 / 20.480 B |
+
+Der zusätzliche Speicher beim ersten Sortieren wird für den wiederverwendbaren Index benötigt. Die Messungen umfassen keine Grafik, Netzwerkanfragen oder externe Plugins. Den aktuellen Stand misst `dotnet run --project Tests -c Release -- --bench`. Für den alten Stand die Datei Tests/Benchmarks.cs ohne die beiden Zeilen zu OrderIndex und indexed512 übernehmen und den gleichen Aufruf in Tests/Program.cs ergänzen.
+
+### Offene Prüfung im Spiel
+
+1. Mit /ahub den Suchtext ändern, löschen und ein Profil wechseln. Die Ansicht soll unmittelbar die passenden Favoriten und Aktionen zeigen.
+2. Reihenfolge verschieben, im Dock prüfen und Fenster erneut öffnen.
+3. Ein verknüpftes Plugin temporär entladen. Nach der Aktualisierung sollen dessen Aktionen gesperrt sein. Nach erneutem Laden sollen sie wieder verfügbar sein.
+4. Steuerungsseite bei aktiver IPC offen lassen. Statuswechsel und Befehlsänderungen kontrollieren.
 
 ## Neu in 1.3.0
 
@@ -23,16 +59,16 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 
 ## Direktsteuerung seit 1.2.0
 
-Öffne eine Plugin-Kachel. Unter **Direktsteuerung** erscheinen die verfügbaren Funktionen. Mit **+** bereitest du einen Dock-Eintrag vor. Speichere ihn im Aktionseditor. Die Befehlsdetails sind beim Öffnen ausgeblendet.
+Öffne eine Plugin-Kachel. Unter **Direktsteuerung** erscheinen die verfügbaren Funktionen. Mit **+ Ins Dock** und anschließendem Klick auf eine Funktion oder per Rechtsklick bereitest du einen Dock-Eintrag vor. Speichere ihn im Aktionseditor. Die Befehlsdetails sind beim Öffnen ausgeblendet.
 
 - **Auto FATE Grind** bietet Start, Pause, Stopp, Stopp nach dem aktuellen FATE, Statistik und Einstellungen, wenn `/afg` registriert ist. Trage für einen begrenzten Lauf eine positive ganze Zahl ein und wähle **Mit Limit starten**. Bestätige den angezeigten Befehl.
 - **GatherBuddy** und **GatherBuddy Reborn** bieten unter anderem Alarme und Angeltimer. **Splatoon** benötigt einen Vorlagennamen. **Party Icons** kann die Rollenzuweisungen zurücksetzen.
 - Die Oberfläche kombiniert feste Zuordnungen mit erkannten Funktionen aus der Befehlshilfe. Die automatische Erkennung versteht nur bestimmte Formate und kann unvollständig sein. Prüfe vor dem Bestätigen den Befehl. Die Registrierung eines Hauptbefehls garantiert keine bestimmte Unterfunktion.
-- Unter **Befehlsdetails** kannst du weitere erkannte Befehle mit optionalen Argumenten ausführen oder als Aktion speichern. Plugins ohne geeignete Befehle oder IPC bieten je nach Ausstattung nur ihr Fenster und die Einstellungen an.
+- Unter **Verwaltung und Details → Befehlsdetails** kannst du weitere erkannte Befehle mit optionalen Argumenten ausführen oder als Aktion speichern. Plugins ohne geeignete Befehle oder IPC bieten je nach Ausstattung nur ihr Fenster und die Einstellungen an.
 
 ## Steuerungsseiten seit 1.1.0
 
-Klicke auf eine Kachel oder den Namen in der Liste. Mit + übernimmst du eine Funktion in den Editor. Dort kannst du die Aktion benennen, eine Bestätigung verlangen und sie im Dock anheften.
+Klicke auf eine Kachel oder den Namen in der Liste. Mit **+ Ins Dock** übernimmst du eine Funktion in den Editor. Dort kannst du die Aktion benennen, eine Bestätigung verlangen und sie im Dock anheften.
 
 Die automatische Zuordnung sichtbarer Befehle vergleicht den Assemblynamen der Handler mit dem internen Plugin-Namen. Bei gemeinsam genutzten Bibliotheken kann sie unvollständig sein. Prüfe bei eigenen Aktionen die Zuordnung und die Argumente. Der Editor listet auch Befehle anderer Plugins. Beim Ausführen prüft AetherHub den Ladestatus des verknüpften Plugins und die Registrierung des Befehls. Eine Übergabe bestätigt keine Wirkung im Spiel.
 
@@ -43,7 +79,7 @@ Die automatische Zuordnung sichtbarer Befehle vergleicht den Assemblynamen der H
 | Suche | Plugins und gespeicherte Aktionen finden |
 | Linksklick auf eine Kachel | Steuerungsseite öffnen |
 | Rechtsklick auf ein Plugin | Fenster, verfügbare Funktionen und Favoriten |
-| + neben einer Funktion | Aktion im Editor vorbereiten, dann benennen und speichern |
+| Rechtsklick auf eine Direktfunktion | Aktion im Editor vorbereiten, dann benennen und speichern |
 | Ziehen bei leerer Suche | Reihenfolge ändern |
 | Zahnrad → Auswahl oben | Design, Aktionen, Profile, Kategorien, Gruppen oder System öffnen |
 | /ahub profil Raid | Zum vorhandenen Profil Raid wechseln |
@@ -78,7 +114,7 @@ Open `/ahub`, click the gear and select **Language · English**. Right-click a p
 
 ## Build und Tests
 
-Entpacke AetherHub-1.3.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+Entpacke AetherHub-1.4.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
     dotnet build AetherHub/AetherHub.csproj -c Release -p:RestoreLockedMode=true
     dotnet run --project Tests/Tests.csproj
