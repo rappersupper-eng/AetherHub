@@ -12,7 +12,15 @@ Deine zentrale Plugin-Liste für FFXIV mit Suche, Favoriten, Verlauf und eigenen
 3. Im Plugin-Installer nach **AetherHub** suchen und installieren.
 4. Mit `/ahub` oder `/aetherhub` öffnen.
 
-**Testversion 0.6.0 für Dalamud API 15.** Kompiliert und lokal auf Logikebene getestet. Der Ingame-Test steht aus.
+**Testversion 0.7.0 für Dalamud API 15.** Kompiliert und lokal auf Logikebene getestet. Der Ingame-Test steht aus.
+
+## Startseite · 0.7.0
+
+- **Suche** findet Plugins und Aktionen im aktiven Profil. Auch Plugins ohne Favoritenstern erscheinen in den Treffern. Leere die Suche für die Startansicht.
+- **Favoriten** öffnest du per Linksklick. Ein Rechtsklick zeigt verfügbare Fenster und die Favoritenverwaltung. Ziehe eine Kachel auf eine andere, um die Reihenfolge zu ändern.
+- **Schnellaktionen** starten per Klick. Die Bestätigung gespeicherter Aktionen bleibt erhalten. Per Rechtsklick kannst du Aktionen bearbeiten und ans Dock heften. Sortiere gespeicherte Aktionen durch Ziehen mit leerem Suchfeld. Die Reihenfolge wird mit dem Dock geteilt.
+- **Design wechseln** erscheint bei verfügbarer Glamourer-Schnittstelle. Wähle ein Design und bestätige es. **Charakter neu laden** erscheint bei verfügbarem Penumbra-Redraw, sofern du diese Funktion noch nicht selbst gespeichert hast.
+- Oben kannst du das Profil wechseln. Über das **Zahnrad** erreichst du Design, Dock, Aktionseditor, Profile und Kategorien. **Alle Plugins anzeigen** öffnet die vollständige Liste mit Favoriten, Verlauf und Kategorie-Filter. Über **Start** kommst du zurück.
 
 ## Profile und Aktionseditor · 0.6.0
 
@@ -33,13 +41,13 @@ Deine zentrale Plugin-Liste für FFXIV mit Suche, Favoriten, Verlauf und eigenen
 - Unter **Design** zwischen Cyan, Violett, Blau und Mint wechseln und die Deckkraft einstellen.
 - Original-Icons sind optional. Nach dem Einschalten werden passende öffentliche PNGs aus den Plugin-Manifesten über raw.githubusercontent.com geladen. GitHub erhält dabei die jeweilige Anfrage. Unterstützt werden Bilder bis 512 × 512 Pixel und 1 MiB. Bei anderen Quellen oder fehlenden Bildern bleiben Kürzel in Kacheln und Dock sichtbar.
 - Zum Sortieren einen Eintrag im Dock auf einen anderen ziehen. Unter **Design** lässt sich auch die Reihenfolge über mehrere Dock-Seiten hinweg ändern.
-- Mit **Zuordnen** eine Kategorie eingeben und Plugins anklicken. Ein leeres Feld entfernt die Zuordnung. Der Filter gilt für alle drei Plugin-Ansichten.
+- Unter **Zahnrad → Kategorien** eine Kategorie eingeben und Plugins anklicken. Ein leeres Feld entfernt die Zuordnung. Der Filter gilt für alle drei Plugin-Ansichten.
 - Im Aktionseditor einen registrierten Befehl suchen, Argumente ergänzen und bei Bedarf **Im Dock** oder **Vor Ausführung nachfragen** aktivieren. Vorhandene Aktionen behalten ihre bisherigen Einstellungen.
 
 ## Schnellzugriff
 
-- Mit **Zu Kacheln** und **Zur Liste** die Ansicht wechseln. Die Einstellung bleibt gespeichert. Die Kacheln verwenden farbige Namenskürzel.
-- Mit **Dock anzeigen** die Favoritenleiste öffnen. Am Griff links ziehen. **AH** schaltet das Hauptfenster um. Ab sieben Einträgen blättert der Seitenknopf durch das Dock.
+- Unter **Alle Plugins anzeigen** mit **Kacheln** und **Liste** die Ansicht wechseln. Die Einstellung bleibt gespeichert. Die Kacheln verwenden farbige Namenskürzel.
+- Unter **Zahnrad → Design** mit **Dock anzeigen** die Favoritenleiste öffnen. Am Griff links ziehen. **AH** schaltet das Hauptfenster um. Ab sieben Einträgen blättert der Seitenknopf durch das Dock.
 - Linksklick auf ein Plugin-Kürzel öffnet das Hauptfenster oder, falls nur diese verfügbar sind, die Einstellungen. Rechtsklick zeigt weitere Optionen.
 - Unter **Aktionen** mit **Dock +** einzelne gespeicherte Befehle anheften und mit **Dock -** lösen. Ein Klick auf das Kürzel startet die Aktion, bei Bedarf nach Bestätigung. Beim Darüberfahren werden Name und Befehl angezeigt.
 
@@ -54,7 +62,7 @@ Deine zentrale Plugin-Liste für FFXIV mit Suche, Favoriten, Verlauf und eigenen
 
 ## Entwicklung
  
-Den Quellcode aus AetherHub-0.6.0-Source.zip entpacken.
+Den Quellcode aus AetherHub-0.7.0-Source.zip entpacken.
 
 Für den Build werden das .NET 10 SDK und Dalamud-Referenzen für API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
