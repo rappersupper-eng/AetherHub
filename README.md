@@ -12,7 +12,14 @@ Deine zentrale Plugin-Liste für FFXIV mit Suche, Favoriten, Verlauf und eigenen
 3. Im Plugin-Installer nach **AetherHub** suchen und installieren.
 4. Mit `/ahub` oder `/aetherhub` öffnen.
 
-**Testversion 0.2.0 für Dalamud API 15.** Kompiliert und lokal auf Logikebene getestet. Der Ingame-Test steht aus.
+**Testversion 0.3.0 für Dalamud API 15.** Kompiliert und lokal auf Logikebene getestet. Der Ingame-Test steht aus.
+
+## Neu in 0.3.0
+
+- Mit **Zu Kacheln** und **Zur Liste** die Ansicht wechseln. Die Einstellung bleibt gespeichert. Die Kacheln verwenden farbige Namenskürzel.
+- Mit **Dock anzeigen** die Favoritenleiste öffnen. Am Griff links ziehen. **AH** schaltet das Hauptfenster um. Ab sieben Einträgen blättert der Seitenknopf durch das Dock.
+- Linksklick auf ein Plugin-Kürzel öffnet das Hauptfenster oder, falls nur diese verfügbar sind, die Einstellungen. Rechtsklick zeigt weitere Optionen.
+- Unter **Aktionen** mit **Dock +** einzelne gespeicherte Befehle anheften und mit **Dock -** lösen. Ein Klick auf das Kürzel führt den Befehl direkt aus. Beim Darüberfahren werden Name und Befehl angezeigt.
 
 ## Bedienung
 
@@ -25,7 +32,7 @@ Deine zentrale Plugin-Liste für FFXIV mit Suche, Favoriten, Verlauf und eigenen
 
 ## Entwicklung
  
-Den Quellcode aus AetherHub-0.2.0-Source.zip entpacken.
+Den Quellcode aus AetherHub-0.3.0-Source.zip entpacken.
 
 Für den Build werden das .NET 10 SDK und Dalamud-Referenzen für API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
