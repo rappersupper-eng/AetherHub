@@ -1,4 +1,4 @@
-# AetherHub 1.5.0
+# AetherHub 1.6.0
 
 ![AetherHub](icon.png)
 
@@ -11,9 +11,33 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 
    `https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/repo.json`
 
-3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.5.0.
+3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.6.0.
 
-## Neu in 1.5.0
+## Neu in 1.6.0
+
+Das Spielmenü und automatische Jobbefehle sind standardmäßig ausgeschaltet. Mit `/ahub menu` blendest du die Leiste ein.
+
+### Spielmenü und Jobprofile testen
+
+AetherHub 1.6.0 verwendet für die Spielfenster und Ausrüstungssets FFXIVClientStructs. Die Aufrufe sind versionsabhängig und im Spiel ungeprüft. Teste zunächst außerhalb von Inhalten. Behalte deine bisherigen Makros und Hotbars, bis du die Zuordnungen geprüft hast.
+
+| Befehl | Funktion |
+|---|---|
+| /ahub menu | Separate Leiste ein- oder ausblenden |
+| /ahub editor | Spielmenü bearbeiten |
+| /ahub jobs | Jobprofile konfigurieren |
+| /ahub stop | Laufende Jobfolge abbrechen und automatische Jobbefehle im aktiven Profil ausschalten |
+
+1. Öffne das Spielmenü mit `/ahub menu`. Klicke den Kristall für das normale Teleportfenster an. Prüfe, dass nur das Fenster öffnet und keine Reise startet. Probiere Karte, Reittiere, Inventar, Journal und Timer. Zusätzlich stehen im Editor Arsenal, Handwerker-Notizbuch, Emotes, Freundesliste und Inhaltssuche zur Auswahl. Die Spielaufrufe sind unter anderem im Kampf gesperrt.
+2. Links öffnet oder startet, ein Rechtsklick auf das Symbol führt zum Editor. Esc schließt die Unterleiste. Die Schaltfläche „+“ in einer leeren Leiste öffnet den Editor. Dort kannst du Position, Größe, Bildschirmseite, Anheften und Ausblenden im Kampf wählen. Die Pfeile verschieben Einträge innerhalb ihrer Leiste. Ein Untermenü vor dem Entfernen leeren.
+3. Für einen Plugin-Button wähle unter „Leiste“ das Untermenü „Plugins“, dann „+ Neuer Button“, den Typ und das Ziel. Wähle zwischen Steuerung in AetherHub, Plugin-Hauptfenster, Einstellungen und gespeicherter Aktion. Speichern. Ein roter Punkt weist auf ein fehlendes Ziel oder eine aktuell gesperrte Funktion hin.
+4. Eine einzelne Funktion kannst du direkt über „Plugins → Auto FATE Grind → + Ins Spielmenü → Starten“ zuweisen. Das Anheften startet die Aktion nicht. Der Button landet unter „Plugins“, ersatzweise in der Hauptleiste. AetherHub legt eine Aktion mit Bestätigung an oder verwendet eine gleichwertige bestätigungspflichtige Aktion wieder. Teste zunächst mit „Abbrechen“ im Bestätigungsdialog.
+5. Lege unter „Jobs“ in der Leistenwahl einen Button vom Typ „Ausrüstungsset“ an. Wähle ein vorhandenes Set deines Charakters. Die Zuordnung prüft Set-Index und Job. Prüfe die Belegung nach Set-Änderungen und bei anderen Charakteren. Profile sind nicht an einen einzelnen Charakter gebunden.
+6. Öffne `/ahub jobs`, wähle einen Zieljob und speichere z. B. `/echo Paladin geladen` mit 500 ms Verzögerung. Aktiviere den Schritt links und „Jobbefehle aktiv“ oben. Wechsle von einem anderen Job zum Zieljob. Die Nachricht sollte einmal lokal im Chat erscheinen. Wiederhole den Wechsel über die normale Spieloberfläche.
+7. Teste „Beim Verlassen“ separat. Beide Auslöser werden erst nach einem stabilen Wechsel verarbeitet, zuerst die Schritte des alten Jobs, dann die des neuen. 600 ms Stabilitätsprüfung, anschließend die Wartezeit pro Schritt (0 bis 30.000 ms, mindestens 100 ms Abstand). Ein identischer Job, ein Login oder ein Profilwechsel löst keine Folge aus. Neue Schritte und geänderte Befehle sind zunächst deaktiviert.
+8. Teste `/ahub stop` während eines verzögerten Schritts. Ein neuer Jobwechsel, Ladebildschirm, Kampf oder ein gemeldeter Befehlsfehler verwirft ausstehende Schritte. Bereits gestartete externe Plugin-Funktionen laufen ggf. weiter. Das Spielmenü und die Jobbefehle sind je Profil getrennt. Beim Import aus der Zwischenablage werden beide deaktiviert.
+
+Jobprofile übernehmen aus einer Aktion nur den Slash-Befehl. Sie unterstützen registrierte Dalamud-Befehle sowie eine lokale Textausgabe über `/echo`. Aktiviere nur Befehle, die ohne Rückfrage laufen sollen. AetherHub kann eine Übergabe prüfen, aber den Erfolg innerhalb anderer Plugins nicht allgemein feststellen. Native Chatmakros, IPC-Aufrufe als Jobschritte, dynamische Untermenüs je Job und frei belegbare alternative Maustasten sind in diesem ersten Stand nicht enthalten.
 
 ### Startseite in 1.5.0
 
@@ -30,7 +54,7 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 - Die Direktsteuerung gruppiert die verfügbaren Funktionen. Bei Auto FATE Grind stehen Start, Pause und Stopp oben. Für eine begrenzte Runde trägst du die gewünschte Anzahl ein und klickst auf „Mit Limit starten“.
 - Die Button-Reihen passen sich der Fensterbreite an. Prüfe im Spiel auch deine UI-Skalierung und die Bestätigungsdialoge.
 
-### Enthaltene Optimierungen aus der Testfassung 1.3.1
+### Optimierungen aus 1.3.1
 
 - Die Startseite verwendet die letzte Ansicht und die Reihenfolge erneut. Suche, Sprachwechsel, gespeicherte Änderungen und die Aktualisierung der Plugin-Liste lösen bei Bedarf einen Neuaufbau aus.
 - Die Steuerungsseite sortiert nur passende Befehle. Bei unveränderter Befehlshilfe und Verfügbarkeit bleiben die erzeugten Buttons erhalten. Statuswerte werden weiter aktualisiert.
@@ -122,7 +146,7 @@ Open `/ahub`, click the gear and select **Language · English**. Right-click a p
 
 ## Build und Tests
 
-Entpacke AetherHub-1.5.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+Entpacke AetherHub-1.6.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
     dotnet build AetherHub/AetherHub.csproj -c Release -p:RestoreLockedMode=true
     dotnet run --project Tests/Tests.csproj
