@@ -1,72 +1,63 @@
-# AetherHub
+# AetherHub 1.0
 
-Deine zentrale Plugin-Liste für FFXIV mit Suche, Favoriten, Verlauf und eigenen Schnellaktionen.
+![AetherHub](icon.png)
 
-## Installation über Dalamud
+Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Aktionen. Deutsch und Englisch. **Zielversion ist Dalamud API 15.** Build und Logiktests sind lokal geprüft. Das Verhalten in FFXIV und die Anbindungen an laufende Plugins sind noch nicht im Spiel bestätigt.
 
-1. Eine eventuell eingerichtete Dev-Version deaktivieren und den Dev-Pfad entfernen.
-2. In den Dalamud-Einstellungen unter **Experimental → Custom Plugin Repositories** diese URL hinzufügen und speichern.
+## Installation und Update
+
+1. Falls eine lokale Entwickler-Version aktiv ist, diese vor der normalen Installation deaktivieren.
+2. In den Dalamud-Einstellungen unter **Experimental → Custom Plugin Repositories** diese Adresse einmal hinzufügen und speichern.
 
    `https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/repo.json`
 
-3. Im Plugin-Installer nach **AetherHub** suchen und installieren.
-4. Mit `/ahub` oder `/aetherhub` öffnen.
-
-**Testversion 0.7.0 für Dalamud API 15.** Kompiliert und lokal auf Logikebene getestet. Der Ingame-Test steht aus.
-
-## Startseite · 0.7.0
-
-- **Suche** findet Plugins und Aktionen im aktiven Profil. Auch Plugins ohne Favoritenstern erscheinen in den Treffern. Leere die Suche für die Startansicht.
-- **Favoriten** öffnest du per Linksklick. Ein Rechtsklick zeigt verfügbare Fenster und die Favoritenverwaltung. Ziehe eine Kachel auf eine andere, um die Reihenfolge zu ändern.
-- **Schnellaktionen** starten per Klick. Die Bestätigung gespeicherter Aktionen bleibt erhalten. Per Rechtsklick kannst du Aktionen bearbeiten und ans Dock heften. Sortiere gespeicherte Aktionen durch Ziehen mit leerem Suchfeld. Die Reihenfolge wird mit dem Dock geteilt.
-- **Design wechseln** erscheint bei verfügbarer Glamourer-Schnittstelle. Wähle ein Design und bestätige es. **Charakter neu laden** erscheint bei verfügbarem Penumbra-Redraw, sofern du diese Funktion noch nicht selbst gespeichert hast.
-- Oben kannst du das Profil wechseln. Über das **Zahnrad** erreichst du Design, Dock, Aktionseditor, Profile und Kategorien. **Alle Plugins anzeigen** öffnet die vollständige Liste mit Favoriten, Verlauf und Kategorie-Filter. Über **Start** kommst du zurück.
-
-## Profile und Aktionseditor · 0.6.0
-
-- Deine bisherigen Daten erscheinen im Profil **Standard**. Unter **Profile** kannst du ein leeres Profil anlegen, eine Kopie erstellen oder das aktive Profil umbenennen. Inaktive Profile lassen sich nach Bestätigung löschen.
-- Mit `/ahub profil Raid` wechselst du zu einem vorhandenen Profil. Favoriten, Verlauf, Kategorien, Dock-Reihenfolge, Aktionen, Ansicht und Farben sind getrennt. Die Freigabe für Online-Icons gilt global. Ein Profilwechsel verändert keine anderen Plugins und führt keine Schnellaktion aus.
-- Unter **Aktionen** wählst du einen Befehl oder eine Plugin-Funktion. Gib einen Namen und bei Bedarf ein kurzes Dock-Kürzel ein. Über **Kopie** lässt sich eine Variante erstellen. Prüfe die Vorschau, bevor du speicherst.
-
-## Direkte Plugin-Funktionen · 0.5.0
-
-- Unter **Aktionen → Plugin-Funktion** zeigt AetherHub die verfügbaren Funktionen für den eigenen Charakter.
-- **Glamourer** liest die gespeicherten Designs beim Öffnen der Auswahl ein. Wähle ein Design nach Namen. Die Aktion speichert seine ID. Das Zurücksetzen betrifft das aktuelle Aussehen des eigenen Charakters. Für beide Aktionen ist die Bestätigung bei der Auswahl voreingestellt.
-- **Penumbra** kann das eigene Charaktermodell neu laden.
-- Die jeweilige Gegenstelle muss geladen sein und die passende IPC-Schnittstelle anbieten. Bei fehlendem Anbieter bleiben gespeicherte Aktionen erhalten. Die IPC-Tests verwenden simulierte Antworten.
-- Für die Schnittstellen siehe [Glamourer.Api](https://github.com/Ottermandias/Glamourer.Api) und [Penumbra.Api](https://github.com/Ottermandias/Penumbra.Api).
-
-## Darstellung und Kategorien · 0.4.0
-
-- Unter **Design** zwischen Cyan, Violett, Blau und Mint wechseln und die Deckkraft einstellen.
-- Original-Icons sind optional. Nach dem Einschalten werden passende öffentliche PNGs aus den Plugin-Manifesten über raw.githubusercontent.com geladen. GitHub erhält dabei die jeweilige Anfrage. Unterstützt werden Bilder bis 512 × 512 Pixel und 1 MiB. Bei anderen Quellen oder fehlenden Bildern bleiben Kürzel in Kacheln und Dock sichtbar.
-- Zum Sortieren einen Eintrag im Dock auf einen anderen ziehen. Unter **Design** lässt sich auch die Reihenfolge über mehrere Dock-Seiten hinweg ändern.
-- Unter **Zahnrad → Kategorien** eine Kategorie eingeben und Plugins anklicken. Ein leeres Feld entfernt die Zuordnung. Der Filter gilt für alle drei Plugin-Ansichten.
-- Im Aktionseditor einen registrierten Befehl suchen, Argumente ergänzen und bei Bedarf **Im Dock** oder **Vor Ausführung nachfragen** aktivieren. Vorhandene Aktionen behalten ihre bisherigen Einstellungen.
+3. In `/xlplugins` nach **AetherHub** suchen und installieren oder aktualisieren. Mit `/ahub` oder `/aetherhub` öffnen.
 
 ## Schnellzugriff
 
-- Unter **Alle Plugins anzeigen** mit **Kacheln** und **Liste** die Ansicht wechseln. Die Einstellung bleibt gespeichert. Die Kacheln verwenden farbige Namenskürzel.
-- Unter **Zahnrad → Design** mit **Dock anzeigen** die Favoritenleiste öffnen. Am Griff links ziehen. **AH** schaltet das Hauptfenster um. Ab sieben Einträgen blättert der Seitenknopf durch das Dock.
-- Linksklick auf ein Plugin-Kürzel öffnet das Hauptfenster oder, falls nur diese verfügbar sind, die Einstellungen. Rechtsklick zeigt weitere Optionen.
-- Unter **Aktionen** mit **Dock +** einzelne gespeicherte Befehle anheften und mit **Dock -** lösen. Ein Klick auf das Kürzel startet die Aktion, bei Bedarf nach Bestätigung. Beim Darüberfahren werden Name und Befehl angezeigt.
+| Bedienung | Ergebnis |
+| --- | --- |
+| Suche | Plugins und gespeicherte Aktionen finden |
+| Linksklick auf eine Kachel | Hauptfenster oder verfügbare Einstellungen öffnen |
+| Rechtsklick auf ein Plugin | Fenster, verfügbare Funktionen und Favoriten |
+| + neben einer Funktion | Aktion im Editor vorbereiten, dann benennen und speichern |
+| Ziehen bei leerer Suche | Reihenfolge ändern |
+| Zahnrad → Auswahl oben | Design, Aktionen, Profile, Kategorien, Gruppen oder System öffnen |
+| /ahub profil Raid | Zum vorhandenen Profil Raid wechseln |
+| /ahub rad | Radialmenü mit Dock-Einträgen öffnen, mit Esc schließen |
 
-## Bedienung
+## Neue Funktionen seit 0.7
 
-- Unter Alle nach dem Namen eines installierten Plugins suchen. Öffnen und Einstellungen erscheinen nur, wenn das geladene Plugin diese Fenster anbietet. Ein entladenes Plugin kann hier nicht gestartet werden.
-- Mit Fav + einen Favoriten anlegen. Über Favoriten prüfen und nach einem Neuladen erneut prüfen. Zuletzt enthält bis zu zehn aus AetherHub aufgerufene Plugins.
-- Unter Aktionen einen Namen und einen bereits registrierten Dalamud-Befehl eintragen. Für den ersten Test einen bekannten Befehl wählen, der ein Fenster öffnet. Speichern führt ihn noch nicht aus. Auf Ausführen klicken und prüfen, ob das Fenster erscheint.
-- Argumente sind möglich. AetherHub prüft den Befehlsnamen, nicht die Argumente oder die Wirkung. Nur bekannte Befehle speichern. Die Zuordnung erfolgt nach Befehlsnamen, nicht nach Plugin. Ein nicht registrierter Befehl bleibt deaktiviert. „Aktion übergeben“ bestätigt nur die Übergabe.
-- Mit Bearbeiten oder Löschen eine Aktion ändern oder entfernen. Die Konfiguration wird lokal über Dalamud gespeichert. Keine Geheimnisse in Befehle eintragen.
+### Plugin-Funktionen und Status
 
+- **Penumbra** zeigt beim Öffnen des Kontextmenüs den Mod-Status und die wirksame Collection an, soweit abrufbar. Du kannst dein Charaktermodell neu laden, eine persönliche Collection zuweisen oder im Untermenü Mods zuerst eine Collection und dann eine Mod auswählen. Die Suche zeigt bis zu 100 Treffer. Mod-Änderungen gelten für die gesamte gewählte Collection und können mehrere Charaktere betreffen. Sie erfordern eine Bestätigung.
+- **Glamourer** bietet Designwahl, Zurücksetzen des eigenen Aussehens, Ein- und Ausblenden der Designleiste sowie den abrufbaren Auto-Reload-Status.
+- **DelvUI** unterstützt HUD anzeigen, HUD ausblenden und den Profilwechsel über `/delvui`. **Simple Tweaks** verwendet `/tweaks enable` und `/tweaks disable` mit der eingegebenen Tweak-ID. Beide Anbindungen setzen die entsprechenden Befehle voraus. Eine Übergabe bestätigt keine Zustandsänderung.
+- Die Empfänger sind optional. **System** zeigt erkannte Schnittstellen und Probleme mit gespeicherten Aktionen. Der Strich beim Status bedeutet unbekannt. Die Anzeigen werden beim erneuten Öffnen aktualisiert.
+- Für andere Plugins kannst du registrierte Slash-Befehle auswählen und selbst Argumente ergänzen. Speichere nur Befehle, deren Wirkung du kennst.
 
-## Entwicklung
- 
-Den Quellcode aus AetherHub-0.7.0-Source.zip entpacken.
+### Radialmenü, Gruppen und Dock
 
-Für den Build werden das .NET 10 SDK und Dalamud-Referenzen für API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+- **Design** steuert die Ausrichtung, Symbolgröße und das automatische Einklappen des Docks. Bei geschlossenem Hauptfenster bleiben Griff und AH-Schaltfläche sichtbar. Bewege die Maus darüber, um das Dock zu öffnen. Die Leiste lässt sich am Griff verschieben. Im Radialmenü erscheinen maximal acht Einträge pro Seite.
+- **Tastenkürzel** unter Design verbinden Strg + Umschalt + F1 bis F12 mit AetherHub, dem Radialmenü oder einer gespeicherten Aktion. Standardmäßig ist nichts belegt. Kürzel werden nicht für das Spiel gesperrt. Wähle freie Kombinationen.
+- **Gruppen** fasst zwei bis zwölf verschiedene gespeicherte Einzelaktionen in der Reihenfolge deiner Auswahl zusammen. Die Gruppe erscheint danach unter Aktionen. Vor Ausführung prüft AetherHub die Verfügbarkeit und zeigt die Schritte zur Bestätigung. Sie werden direkt nacheinander übergeben. Erkennbare Fehler stoppen die weiteren Schritte. Bereits ausgeführte Änderungen bleiben bestehen. Auf asynchrone Ergebnisse anderer Plugins wird nicht gewartet.
+- **Online-Icons** sind optional. AetherHub lädt passende öffentliche PNGs von raw.githubusercontent.com. Sonst bleiben Namenskürzel sichtbar.
 
-    dotnet build AetherHub/AetherHub.csproj -c Release
+### Profile und Sicherungen
+
+- Unter **Profile** ein Profil leer oder als Kopie anlegen. Über das Auswahlfeld auf der Startseite wechseln. Ein Wechsel löst keine Plugin-Aktionen aus. Sprache und Freigabe für Online-Icons gelten global.
+- Unter **System → Profil kopieren** wird das aktive Profil einschließlich seiner Befehle als JSON in die Zwischenablage gelegt. Keine Geheimnisse in Aktionen speichern. Für den Import einen neuen Namen eingeben und **Aus Zwischenablage importieren** wählen. Die Kopie bleibt zunächst inaktiv, hat keine Tastenbelegungen und verlangt eine Bestätigung für ihre Aktionen. Vor der ersten Verwendung alle Befehle prüfen.
+- **System → Sicherung schreiben** speichert alle Profile in der angezeigten Datei `profiles-backup.json`. Die vorherige Sicherung erhält den Zusatz `.previous`. **Wiederherstellen** ersetzt nach Bestätigung alle Profile aus dieser lokalen Datei. Der vorherige Zustand bleibt in `profiles-before-restore.json` erhalten. Nur eigene vertrauenswürdige Sicherungen verwenden. Andere Plugins und deren Einstellungen werden nicht gesichert.
+
+## English quick start
+
+Open `/ahub`, click the gear and select **Language · English**. Right-click a plugin for available functions. Use **Appearance** for dock controls and hotkeys. Use `/ahub wheel` to open the action wheel and `/ahub profile Name` to switch profiles. **Groups** runs selected actions in order after confirmation. **System** shows availability, clipboard transfer and local backup controls. Imported profiles have no assigned hotkeys. Review the commands before use. Backups contain all profiles and their commands. Restoring replaces the current profiles.
+
+## Build und Tests
+
+Entpacke AetherHub-1.0.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+
+    dotnet build AetherHub/AetherHub.csproj -c Release -p:RestoreLockedMode=true
     dotnet run --project Tests/Tests.csproj
 
-Neue Versionen als eigenes ZIP im Hauptordner ablegen und die Versionsnummer und Downloadlinks in repo.json aktualisieren.
+Das Plugin liegt in AetherHub/bin/Release. Die Tests laufen ohne Spiel und verwenden simulierte Antworten für externe Plugin-Funktionen. Der Quellcode für die Schnittstellen ist bei [Penumbra.Api](https://github.com/Ottermandias/Penumbra.Api), [Glamourer.Api](https://github.com/Ottermandias/Glamourer.Api), [Simple Tweaks](https://github.com/Caraxi/SimpleTweaksPlugin) und [DelvUI](https://github.com/DelvUI/DelvUI) einsehbar.
