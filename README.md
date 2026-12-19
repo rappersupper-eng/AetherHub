@@ -1,4 +1,4 @@
-# AetherHub 1.4.0
+# AetherHub 1.5.0
 
 ![AetherHub](icon.png)
 
@@ -11,11 +11,19 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 
    `https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/repo.json`
 
-3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.4.0.
+3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.5.0.
 
-## Neu in 1.4.0
+## Neu in 1.5.0
 
-### Neue Oberfläche
+### Startseite in 1.5.0
+
+- Abhängig von Fensterbreite und Schriftgröße stehen bis zu fünf Favoriten in einer Reihe. Bei sechs Favoriten und Platz für fünf erscheinen zwei Dreierreihen.
+- Kacheln zeigen bis zu zwei Textzeilen. Mit der Maus über einer Kachel siehst du den ganzen Namen und den Ladestatus.
+- Bei fehlenden Original-Icons zeigen ausgewählte Plugins ein passendes Symbol. Andere verwenden weiterhin Kürzel.
+- Die Suche lässt sich über das Kreuz leeren. Schnellaktionen stehen bei genügend Platz zu zweit nebeneinander.
+- Prüfe im Spiel auch die Reihenfolge per Drag-and-drop, Rechtsklick, Designauswahl und UI-Skalierung.
+
+### Oberfläche aus 1.4.0
 
 - Start, Plugins und Aktionen sind über die obere Leiste erreichbar. Das Zahnrad öffnet die Einstellungen.
 - Kacheln zeigen den Ladestatus. Der Stern markiert Favoriten.
@@ -114,7 +122,7 @@ Open `/ahub`, click the gear and select **Language · English**. Right-click a p
 
 ## Build und Tests
 
-Entpacke AetherHub-1.4.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+Entpacke AetherHub-1.5.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
     dotnet build AetherHub/AetherHub.csproj -c Release -p:RestoreLockedMode=true
     dotnet run --project Tests/Tests.csproj
