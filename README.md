@@ -1,4 +1,4 @@
-# AetherHub 1.6.0
+# AetherHub 1.7.0
 
 ![AetherHub](icon.png)
 
@@ -11,15 +11,20 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 
    `https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/repo.json`
 
-3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.6.0.
+3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.7.0.
 
-## Neu in 1.6.0
+## Neu in 1.7.0
 
-Das Spielmenü und automatische Jobbefehle sind standardmäßig ausgeschaltet. Mit `/ahub menu` blendest du die Leiste ein.
+- Unter `/ahub jobs` kannst du pro Job ein vorhandenes Untermenü auswählen. Beispiel für Fischer: Lege mit `/ahub editor` ein Untermenü „Angeln“ an, füge dort AutoHook hinzu und wähle für den Fischer „Angeln“. Aktiviere „Jobprofile aktiv“ und blende mit `/ahub menu` bei Bedarf die Leiste ein. Beim nächsten Wechsel zum Fischer öffnet sich die Unterleiste. Das funktioniert auch ohne Befehle. Bei einem Wechsel zu einem Job ohne Zuordnung schließt sich eine automatisch geöffnete Leiste. Beim Login und beim Profilwechsel bleibt sie unverändert bzw. geschlossen.
+- Verwende „Plugin-Aktion“ für eine gespeicherte Aktion oder Gruppe. Beispiel für einen Test mit Rückfrage: Speichere unter „Aktionen“ die Funktion „Charakter neu laden“ von Penumbra mit aktivierter Bestätigung. Wähle den Job und „Beim Betreten“, dann „Plugin-Aktion“, die gespeicherte Aktion und eine Wartezeit. Speichere den Schritt und setze das Häkchen links. Der Besitzer und der Befehl bleiben an die Aktion gebunden. Nach einer Änderung des Befehls oder der Plugin-Zuordnung musst du die Aktion neu auswählen und den Schritt erneut aktivieren.
+- „Folge prüfen“ zeigt die Schritte des gewählten Jobs für Eintritt und Austritt, Verfügbarkeit, Wartezeiten und Rückfragen. Dabei wird nichts ausgeführt. Die Prüfung garantiert keine erfolgreiche Verarbeitung durch andere Plugins.
+- Aktionen mit Rückfrage und Gruppen pausieren die Folge. Nach Abbruch, erneutem Wechsel oder 30 Sekunden ohne Bestätigung entfallen alle noch ausstehenden Schritte. Die Wartezeit des nächsten Schrittes beginnt nach Freigabe und Übergabe. Gruppen zeigen ihre Einzelaktionen. Wenn sich die Gruppe während der Rückfrage ändert, wird sie nicht ausgeführt.
+- Bestehende Befehle aus 1.6 bleiben direkte Befehle. „Befehl“ führt registrierte Dalamud-Befehle oder ein lokales `/echo` ohne Rückfrage aus. „Vorlage“ kopiert nur den Befehlstext aus Aktionen ohne Rückfrage. Verwende „Plugin-Aktion“, wenn die Plugin-Zuordnung oder die Bestätigung erhalten bleiben soll.
+- Aktiviere nur Schritte, die du geprüft hast. Ein Profil aus der Zwischenablage kommt mit ausgeschaltetem Menü, deaktivierten Jobprofilen und deaktivierten Schritten. Eine lokale Sicherung behält den Aktivierungszustand.
 
 ### Spielmenü und Jobprofile testen
 
-AetherHub 1.6.0 verwendet für die Spielfenster und Ausrüstungssets FFXIVClientStructs. Die Aufrufe sind versionsabhängig und im Spiel ungeprüft. Teste zunächst außerhalb von Inhalten. Behalte deine bisherigen Makros und Hotbars, bis du die Zuordnungen geprüft hast.
+AetherHub 1.7.0 verwendet für die Spielfenster und Ausrüstungssets FFXIVClientStructs. Die Aufrufe sind versionsabhängig und im Spiel ungeprüft. Teste zunächst außerhalb von Inhalten. Behalte deine bisherigen Makros und Hotbars, bis du die Zuordnungen geprüft hast.
 
 | Befehl | Funktion |
 |---|---|
@@ -33,11 +38,11 @@ AetherHub 1.6.0 verwendet für die Spielfenster und Ausrüstungssets FFXIVClient
 3. Für einen Plugin-Button wähle unter „Leiste“ das Untermenü „Plugins“, dann „+ Neuer Button“, den Typ und das Ziel. Wähle zwischen Steuerung in AetherHub, Plugin-Hauptfenster, Einstellungen und gespeicherter Aktion. Speichern. Ein roter Punkt weist auf ein fehlendes Ziel oder eine aktuell gesperrte Funktion hin.
 4. Eine einzelne Funktion kannst du direkt über „Plugins → Auto FATE Grind → + Ins Spielmenü → Starten“ zuweisen. Das Anheften startet die Aktion nicht. Der Button landet unter „Plugins“, ersatzweise in der Hauptleiste. AetherHub legt eine Aktion mit Bestätigung an oder verwendet eine gleichwertige bestätigungspflichtige Aktion wieder. Teste zunächst mit „Abbrechen“ im Bestätigungsdialog.
 5. Lege unter „Jobs“ in der Leistenwahl einen Button vom Typ „Ausrüstungsset“ an. Wähle ein vorhandenes Set deines Charakters. Die Zuordnung prüft Set-Index und Job. Prüfe die Belegung nach Set-Änderungen und bei anderen Charakteren. Profile sind nicht an einen einzelnen Charakter gebunden.
-6. Öffne `/ahub jobs`, wähle einen Zieljob und speichere z. B. `/echo Paladin geladen` mit 500 ms Verzögerung. Aktiviere den Schritt links und „Jobbefehle aktiv“ oben. Wechsle von einem anderen Job zum Zieljob. Die Nachricht sollte einmal lokal im Chat erscheinen. Wiederhole den Wechsel über die normale Spieloberfläche.
+6. Öffne `/ahub jobs`, wähle einen Zieljob und speichere z. B. `/echo Paladin geladen` mit 500 ms Verzögerung. Aktiviere den Schritt links und „Jobprofile aktiv“ oben. Wechsle von einem anderen Job zum Zieljob. Die Nachricht sollte einmal lokal im Chat erscheinen. Wiederhole den Wechsel über die normale Spieloberfläche.
 7. Teste „Beim Verlassen“ separat. Beide Auslöser werden erst nach einem stabilen Wechsel verarbeitet, zuerst die Schritte des alten Jobs, dann die des neuen. 600 ms Stabilitätsprüfung, anschließend die Wartezeit pro Schritt (0 bis 30.000 ms, mindestens 100 ms Abstand). Ein identischer Job, ein Login oder ein Profilwechsel löst keine Folge aus. Neue Schritte und geänderte Befehle sind zunächst deaktiviert.
 8. Teste `/ahub stop` während eines verzögerten Schritts. Ein neuer Jobwechsel, Ladebildschirm, Kampf oder ein gemeldeter Befehlsfehler verwirft ausstehende Schritte. Bereits gestartete externe Plugin-Funktionen laufen ggf. weiter. Das Spielmenü und die Jobbefehle sind je Profil getrennt. Beim Import aus der Zwischenablage werden beide deaktiviert.
 
-Jobprofile übernehmen aus einer Aktion nur den Slash-Befehl. Sie unterstützen registrierte Dalamud-Befehle sowie eine lokale Textausgabe über `/echo`. Aktiviere nur Befehle, die ohne Rückfrage laufen sollen. AetherHub kann eine Übergabe prüfen, aber den Erfolg innerhalb anderer Plugins nicht allgemein feststellen. Native Chatmakros, IPC-Aufrufe als Jobschritte, dynamische Untermenüs je Job und frei belegbare alternative Maustasten sind in diesem ersten Stand nicht enthalten.
+AetherHub kann eine Übergabe prüfen, aber den Erfolg innerhalb anderer Plugins nicht allgemein feststellen. Native Chatmakros und frei belegbare alternative Maustasten sind in diesem Stand nicht enthalten.
 
 ### Startseite in 1.5.0
 
@@ -146,7 +151,7 @@ Open `/ahub`, click the gear and select **Language · English**. Right-click a p
 
 ## Build und Tests
 
-Entpacke AetherHub-1.6.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+Entpacke AetherHub-1.7.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
     dotnet build AetherHub/AetherHub.csproj -c Release -p:RestoreLockedMode=true
     dotnet run --project Tests/Tests.csproj
