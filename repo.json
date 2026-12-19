@@ -3,7 +3,7 @@
     "Author": "AetherHub",
     "Name": "AetherHub",
     "InternalName": "AetherHub",
-    "AssemblyVersion": "1.7.0.0",
+    "AssemblyVersion": "2.9.0.0",
     "Description": "Finde Plugins und Aktionen über die gemeinsame Suche. Öffne Favoriten direkt auf der Startseite. Nutze direkte Aktionen für Glamourer und Penumbra. Suche installierte Plugins, öffne ihre Fenster und speichere eigene Dalamud-Befehle. Mit /aetherhub oder /ahub öffnen.",
     "ApplicableVersion": "any",
     "Tags": [
@@ -19,14 +19,14 @@
     "Punchline": "Plugins und Schnellaktionen an einem Ort.",
     "AcceptsFeedback": false,
     "RepoUrl": "https://github.com/rappersupper-eng/AetherHub",
-    "LastUpdate": 1797687276,
+    "LastUpdate": 1797690769,
     "DownloadCount": 0,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.7.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.7.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.7.0.zip",
-    "Changelog": "Jobprofile mit gespeicherten Plugin-Aktionen, Gruppen und eigenen Untermenüs je Job. Mit /ahub jobs die Folge vorab prüfen. Bestätigungen laufen nach 30 Sekunden ab. Ingame-Test steht noch aus.",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-2.9.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-2.9.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-2.9.0.zip",
+    "Changelog": "Vor dem Update von 1.7 Profile unter System sichern. Neu in 2.9 sind der Assistent mit /ahub setup, vier Menüvorlagen, Schnellaktionsvorschläge und der Expertenmodus. Enthält zusätzliche Spielleisten, automatische Sicherungen und /ahub diag. Ingame-Test steht noch aus.",
     "IconUrl": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/icon.png"
   }
 ]
