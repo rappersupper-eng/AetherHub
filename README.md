@@ -1,4 +1,4 @@
-# AetherHub 1.0
+# AetherHub 1.1.0
 
 ![AetherHub](icon.png)
 
@@ -6,19 +6,25 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 
 ## Installation und Update
 
-1. Falls eine lokale Entwickler-Version aktiv ist, diese vor der normalen Installation deaktivieren.
-2. In den Dalamud-Einstellungen unter **Experimental → Custom Plugin Repositories** diese Adresse einmal hinzufügen und speichern.
+1. Deaktiviere eine eventuell vorhandene lokale Entwicklerversion. Sichere vor dem Update bei Bedarf dein Profil unter System.
+2. Füge unter Experimental → Custom Plugin Repositories die folgende Adresse einmal hinzu und speichere sie.
 
    `https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/repo.json`
 
-3. In `/xlplugins` nach **AetherHub** suchen und installieren oder aktualisieren. Mit `/ahub` oder `/aetherhub` öffnen.
+3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.1.0.
+
+## Neu in 1.1.0
+
+Klicke auf eine Kachel oder den Namen in der Liste. Mit + übernimmst du eine Funktion in den Editor. Dort kannst du die Aktion benennen, eine Bestätigung verlangen und sie im Dock anheften.
+
+Die automatische Zuordnung sichtbarer Befehle vergleicht den Assemblynamen der Handler mit dem internen Plugin-Namen. Bei gemeinsam genutzten Bibliotheken kann sie unvollständig sein. Prüfe bei eigenen Aktionen die Zuordnung und die Argumente. Der Editor listet auch Befehle anderer Plugins. Beim Ausführen prüft AetherHub den Ladestatus des verknüpften Plugins und die Registrierung des Befehls. Eine Übergabe bestätigt keine Wirkung im Spiel.
 
 ## Schnellzugriff
 
 | Bedienung | Ergebnis |
 | --- | --- |
 | Suche | Plugins und gespeicherte Aktionen finden |
-| Linksklick auf eine Kachel | Hauptfenster oder verfügbare Einstellungen öffnen |
+| Linksklick auf eine Kachel | Steuerungsseite öffnen |
 | Rechtsklick auf ein Plugin | Fenster, verfügbare Funktionen und Favoriten |
 | + neben einer Funktion | Aktion im Editor vorbereiten, dann benennen und speichern |
 | Ziehen bei leerer Suche | Reihenfolge ändern |
@@ -55,7 +61,7 @@ Open `/ahub`, click the gear and select **Language · English**. Right-click a p
 
 ## Build und Tests
 
-Entpacke AetherHub-1.0.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+Entpacke AetherHub-1.1.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
     dotnet build AetherHub/AetherHub.csproj -c Release -p:RestoreLockedMode=true
     dotnet run --project Tests/Tests.csproj
