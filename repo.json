@@ -3,8 +3,8 @@
     "Author": "AetherHub",
     "Name": "AetherHub",
     "InternalName": "AetherHub",
-    "AssemblyVersion": "0.3.0.0",
-    "Description": "Nutze Kacheln und das Favoriten-Dock. Suche installierte Plugins, öffne ihre Fenster und speichere eigene Dalamud-Befehle. Mit /aetherhub oder /ahub öffnen.",
+    "AssemblyVersion": "0.6.0.0",
+    "Description": "Verwalte Profile, Kacheln und das Favoriten-Dock. Nutze direkte Aktionen für Glamourer und Penumbra. Suche installierte Plugins, öffne ihre Fenster und speichere eigene Dalamud-Befehle. Mit /aetherhub oder /ahub öffnen.",
     "ApplicableVersion": "any",
     "Tags": [
       "utility",
@@ -19,13 +19,13 @@
     "Punchline": "Plugins und Schnellaktionen an einem Ort.",
     "AcceptsFeedback": false,
     "RepoUrl": "https://github.com/rappersupper-eng/AetherHub",
-    "LastUpdate": 1797676383,
+    "LastUpdate": 1797677292,
     "DownloadCount": 0,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-0.3.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-0.3.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-0.3.0.zip",
-    "Changelog": "Kachelansicht und verschiebbares Dock für Favoriten und Schnellaktionen."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-0.6.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-0.6.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-0.6.0.zip",
+    "Changelog": "Profile, Aktionseditor, Glamourer und Penumbra, Kategorien, Dock-Sortierung und optionale Icons."
   }
 ]

@@ -12,27 +12,49 @@ Deine zentrale Plugin-Liste für FFXIV mit Suche, Favoriten, Verlauf und eigenen
 3. Im Plugin-Installer nach **AetherHub** suchen und installieren.
 4. Mit `/ahub` oder `/aetherhub` öffnen.
 
-**Testversion 0.3.0 für Dalamud API 15.** Kompiliert und lokal auf Logikebene getestet. Der Ingame-Test steht aus.
+**Testversion 0.6.0 für Dalamud API 15.** Kompiliert und lokal auf Logikebene getestet. Der Ingame-Test steht aus.
 
-## Neu in 0.3.0
+## Profile und Aktionseditor · 0.6.0
+
+- Deine bisherigen Daten erscheinen im Profil **Standard**. Unter **Profile** kannst du ein leeres Profil anlegen, eine Kopie erstellen oder das aktive Profil umbenennen. Inaktive Profile lassen sich nach Bestätigung löschen.
+- Mit `/ahub profil Raid` wechselst du zu einem vorhandenen Profil. Favoriten, Verlauf, Kategorien, Dock-Reihenfolge, Aktionen, Ansicht und Farben sind getrennt. Die Freigabe für Online-Icons gilt global. Ein Profilwechsel verändert keine anderen Plugins und führt keine Schnellaktion aus.
+- Unter **Aktionen** wählst du einen Befehl oder eine Plugin-Funktion. Gib einen Namen und bei Bedarf ein kurzes Dock-Kürzel ein. Über **Kopie** lässt sich eine Variante erstellen. Prüfe die Vorschau, bevor du speicherst.
+
+## Direkte Plugin-Funktionen · 0.5.0
+
+- Unter **Aktionen → Plugin-Funktion** zeigt AetherHub die verfügbaren Funktionen für den eigenen Charakter.
+- **Glamourer** liest die gespeicherten Designs beim Öffnen der Auswahl ein. Wähle ein Design nach Namen. Die Aktion speichert seine ID. Das Zurücksetzen betrifft das aktuelle Aussehen des eigenen Charakters. Für beide Aktionen ist die Bestätigung bei der Auswahl voreingestellt.
+- **Penumbra** kann das eigene Charaktermodell neu laden.
+- Die jeweilige Gegenstelle muss geladen sein und die passende IPC-Schnittstelle anbieten. Bei fehlendem Anbieter bleiben gespeicherte Aktionen erhalten. Die IPC-Tests verwenden simulierte Antworten.
+- Für die Schnittstellen siehe [Glamourer.Api](https://github.com/Ottermandias/Glamourer.Api) und [Penumbra.Api](https://github.com/Ottermandias/Penumbra.Api).
+
+## Darstellung und Kategorien · 0.4.0
+
+- Unter **Design** zwischen Cyan, Violett, Blau und Mint wechseln und die Deckkraft einstellen.
+- Original-Icons sind optional. Nach dem Einschalten werden passende öffentliche PNGs aus den Plugin-Manifesten über raw.githubusercontent.com geladen. GitHub erhält dabei die jeweilige Anfrage. Unterstützt werden Bilder bis 512 × 512 Pixel und 1 MiB. Bei anderen Quellen oder fehlenden Bildern bleiben Kürzel in Kacheln und Dock sichtbar.
+- Zum Sortieren einen Eintrag im Dock auf einen anderen ziehen. Unter **Design** lässt sich auch die Reihenfolge über mehrere Dock-Seiten hinweg ändern.
+- Mit **Zuordnen** eine Kategorie eingeben und Plugins anklicken. Ein leeres Feld entfernt die Zuordnung. Der Filter gilt für alle drei Plugin-Ansichten.
+- Im Aktionseditor einen registrierten Befehl suchen, Argumente ergänzen und bei Bedarf **Im Dock** oder **Vor Ausführung nachfragen** aktivieren. Vorhandene Aktionen behalten ihre bisherigen Einstellungen.
+
+## Schnellzugriff
 
 - Mit **Zu Kacheln** und **Zur Liste** die Ansicht wechseln. Die Einstellung bleibt gespeichert. Die Kacheln verwenden farbige Namenskürzel.
 - Mit **Dock anzeigen** die Favoritenleiste öffnen. Am Griff links ziehen. **AH** schaltet das Hauptfenster um. Ab sieben Einträgen blättert der Seitenknopf durch das Dock.
 - Linksklick auf ein Plugin-Kürzel öffnet das Hauptfenster oder, falls nur diese verfügbar sind, die Einstellungen. Rechtsklick zeigt weitere Optionen.
-- Unter **Aktionen** mit **Dock +** einzelne gespeicherte Befehle anheften und mit **Dock -** lösen. Ein Klick auf das Kürzel führt den Befehl direkt aus. Beim Darüberfahren werden Name und Befehl angezeigt.
+- Unter **Aktionen** mit **Dock +** einzelne gespeicherte Befehle anheften und mit **Dock -** lösen. Ein Klick auf das Kürzel startet die Aktion, bei Bedarf nach Bestätigung. Beim Darüberfahren werden Name und Befehl angezeigt.
 
 ## Bedienung
 
 - Unter Alle nach dem Namen eines installierten Plugins suchen. Öffnen und Einstellungen erscheinen nur, wenn das geladene Plugin diese Fenster anbietet. Ein entladenes Plugin kann hier nicht gestartet werden.
 - Mit Fav + einen Favoriten anlegen. Über Favoriten prüfen und nach einem Neuladen erneut prüfen. Zuletzt enthält bis zu zehn aus AetherHub aufgerufene Plugins.
 - Unter Aktionen einen Namen und einen bereits registrierten Dalamud-Befehl eintragen. Für den ersten Test einen bekannten Befehl wählen, der ein Fenster öffnet. Speichern führt ihn noch nicht aus. Auf Ausführen klicken und prüfen, ob das Fenster erscheint.
-- Argumente sind möglich. AetherHub prüft den Befehlsnamen, nicht die Argumente oder die Wirkung. Nur bekannte Befehle speichern. Die Zuordnung erfolgt nach Befehlsnamen, nicht nach Plugin. Ein nicht registrierter Befehl bleibt deaktiviert. „Befehl übergeben“ bestätigt nur die Übergabe.
+- Argumente sind möglich. AetherHub prüft den Befehlsnamen, nicht die Argumente oder die Wirkung. Nur bekannte Befehle speichern. Die Zuordnung erfolgt nach Befehlsnamen, nicht nach Plugin. Ein nicht registrierter Befehl bleibt deaktiviert. „Aktion übergeben“ bestätigt nur die Übergabe.
 - Mit Bearbeiten oder Löschen eine Aktion ändern oder entfernen. Die Konfiguration wird lokal über Dalamud gespeichert. Keine Geheimnisse in Befehle eintragen.
 
 
 ## Entwicklung
  
-Den Quellcode aus AetherHub-0.3.0-Source.zip entpacken.
+Den Quellcode aus AetherHub-0.6.0-Source.zip entpacken.
 
 Für den Build werden das .NET 10 SDK und Dalamud-Referenzen für API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
