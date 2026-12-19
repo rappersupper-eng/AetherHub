@@ -1,4 +1,4 @@
-# AetherHub 1.1.0
+# AetherHub 1.2.0
 
 ![AetherHub](icon.png)
 
@@ -11,9 +11,18 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 
    `https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/repo.json`
 
-3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.1.0.
+3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.2.0.
 
-## Neu in 1.1.0
+## Neu in 1.2.0
+
+Öffne eine Plugin-Kachel. Unter **Direktsteuerung** erscheinen die verfügbaren Funktionen. Mit **+** bereitest du einen Dock-Eintrag vor. Speichere ihn im Aktionseditor. Die Befehlsdetails sind beim Öffnen ausgeblendet.
+
+- **Auto FATE Grind** bietet Start, Pause, Stopp, Stopp nach dem aktuellen FATE, Statistik und Einstellungen, wenn `/afg` registriert ist. Trage für einen begrenzten Lauf eine positive ganze Zahl ein und wähle **Mit Limit starten**. Bestätige den angezeigten Befehl.
+- **GatherBuddy** und **GatherBuddy Reborn** bieten unter anderem Alarme und Angeltimer. **Splatoon** benötigt einen Vorlagennamen. **Party Icons** kann die Rollenzuweisungen zurücksetzen.
+- Die Oberfläche kombiniert feste Zuordnungen mit erkannten Funktionen aus der Befehlshilfe. Die automatische Erkennung versteht nur bestimmte Formate und kann unvollständig sein. Prüfe vor dem Bestätigen den Befehl. Die Registrierung eines Hauptbefehls garantiert keine bestimmte Unterfunktion.
+- Unter **Befehlsdetails** kannst du weitere erkannte Befehle mit optionalen Argumenten ausführen oder als Aktion speichern. Plugins ohne geeignete Befehle oder IPC bieten je nach Ausstattung nur ihr Fenster und die Einstellungen an.
+
+## Steuerungsseiten seit 1.1.0
 
 Klicke auf eine Kachel oder den Namen in der Liste. Mit + übernimmst du eine Funktion in den Editor. Dort kannst du die Aktion benennen, eine Bestätigung verlangen und sie im Dock anheften.
 
@@ -61,7 +70,7 @@ Open `/ahub`, click the gear and select **Language · English**. Right-click a p
 
 ## Build und Tests
 
-Entpacke AetherHub-1.1.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+Entpacke AetherHub-1.2.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
     dotnet build AetherHub/AetherHub.csproj -c Release -p:RestoreLockedMode=true
     dotnet run --project Tests/Tests.csproj
