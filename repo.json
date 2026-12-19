@@ -3,7 +3,7 @@
     "Author": "AetherHub",
     "Name": "AetherHub",
     "InternalName": "AetherHub",
-    "AssemblyVersion": "1.2.0.0",
+    "AssemblyVersion": "1.3.0.0",
     "Description": "Finde Plugins und Aktionen über die gemeinsame Suche. Öffne Favoriten direkt auf der Startseite. Nutze direkte Aktionen für Glamourer und Penumbra. Suche installierte Plugins, öffne ihre Fenster und speichere eigene Dalamud-Befehle. Mit /aetherhub oder /ahub öffnen.",
     "ApplicableVersion": "any",
     "Tags": [
@@ -19,14 +19,14 @@
     "Punchline": "Plugins und Schnellaktionen an einem Ort.",
     "AcceptsFeedback": false,
     "RepoUrl": "https://github.com/rappersupper-eng/AetherHub",
-    "LastUpdate": 1797681685,
+    "LastUpdate": 1797682167,
     "DownloadCount": 0,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.2.0.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.2.0.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.2.0.zip",
-    "Changelog": "Direktsteuerung mit Funktionsbuttons, Auto FATE Grind mit Laufbegrenzung, zusätzliche Plugin-Aktionen und automatische Erkennung aus der Befehlshilfe. Befehlsdetails sind eingeklappt. Ingame-Test steht noch aus.",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.3.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.3.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/AetherHub-1.3.0.zip",
+    "Changelog": "Weitere Plugin-Buttons, Suchfelder, belegbare Aktionen und temporäres Laden und Entladen per Dalamud. Ingame-Test steht noch aus.",
     "IconUrl": "https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/icon.png"
   }
 ]

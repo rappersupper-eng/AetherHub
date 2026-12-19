@@ -1,4 +1,4 @@
-# AetherHub 1.2.0
+# AetherHub 1.3.0
 
 ![AetherHub](icon.png)
 
@@ -11,9 +11,17 @@ Eine gemeinsame Startseite für installierte Dalamud-Plugins, Favoriten und Akti
 
    `https://raw.githubusercontent.com/rappersupper-eng/AetherHub/main/repo.json`
 
-3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.2.0.
+3. Öffne `/xlplugins`, suche AetherHub und installiere oder aktualisiere das Plugin. Unter `/ahub` → System siehst du die Version 1.3.0.
 
-## Neu in 1.2.0
+## Neu in 1.3.0
+
+- **FF Logs Viewer** bietet Gruppendaten, Ziel und Charaktersuche. **Item Vendor Location** sucht nach Gegenstandsnamen. **ICE** bietet Start, Stopp und Missionen nach ID. **CBT** verwendet die Tweak-ID.
+- **Submarine Tracker Sync** bietet unter anderem Lager, Abrechnungen, Teamnotiz, Overlay und Reisestopp. Welche Schaltflächen erscheinen, hängt von den tatsächlich registrierten Befehlen ab.
+- **Belegen** öffnet den Editor für eine benannte Aktion, wenn die Hilfe eines Plugins keine eindeutige Steuerung liefert. Wähle einen unterstützten Befehl und ergänze die Argumente. Erst nach dem Speichern kann AetherHub die Aktion ausführen. Eine Vorlage garantiert keine Unterstützung durch das Zielplugin.
+- **ezFauxHollows** und **ezMiniCactpot** zeigen, ob das Spielfeld sichtbar ist. **vfallguy** erkennt das Eventgebiet. Die Anzeigen beschreiben den Spielkontext. **MappingTheRealm** meldet bei verfügbarer IPC eine aktive Route.
+- **Plugin temporär laden oder entladen** ändert nach Bestätigung den Zustand des gesamten Plugins für die Sitzung. Die Änderung endet bei Neustart oder einer Änderung im Installer. Dalamud verlangt dafür genau eine Sammlung. Bei Problemen öffnet **In Dalamud verwalten** die gefilterte Pluginliste.
+
+## Direktsteuerung seit 1.2.0
 
 Öffne eine Plugin-Kachel. Unter **Direktsteuerung** erscheinen die verfügbaren Funktionen. Mit **+** bereitest du einen Dock-Eintrag vor. Speichere ihn im Aktionseditor. Die Befehlsdetails sind beim Öffnen ausgeblendet.
 
@@ -70,7 +78,7 @@ Open `/ahub`, click the gear and select **Language · English**. Right-click a p
 
 ## Build und Tests
 
-Entpacke AetherHub-1.2.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
+Entpacke AetherHub-1.3.0-Source.zip. Für den Build werden das .NET 10 SDK und Referenzen von Dalamud API 15 benötigt. Bei Bedarf DALAMUD_HOME auf den Ordner mit Dalamud.dll setzen.
 
     dotnet build AetherHub/AetherHub.csproj -c Release -p:RestoreLockedMode=true
     dotnet run --project Tests/Tests.csproj
